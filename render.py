@@ -110,6 +110,6 @@ def render(projects, stats, year, root):
 <h2>제외 내역</h2>
 <p class="sub">건너뛴 폴더 {stats["skipped_dirs"]:,}개, 읽지 못한 항목 {stats["errors"]:,}개.
 파일 날짜로 추정한 결과라서, 복사하거나 압축을 푼 파일은 실제와 다를 수 있습니다.</p>
-<footer>🔔 메리 크리스마스, 올 한 해도 수고하셨습니다 🔔<div class="sub">이 페이지에는 비밀이 숨어 있어요. 머리 위의 셋을 눌러 보세요.</div></footer>
+<footer>🔔 메리 크리스마스, 올 한 해도 수고하셨습니다 🔔<div class="sub">이 페이지에는 비밀이 숨어 있어요. 머리 위의 셋을 눌러 보세요. 응원하는 야구팀 이름을 키보드로 쳐 봐도 좋아요.</div></footer>
 </main>{FUN_JS}</body></html>
 """

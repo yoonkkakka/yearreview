@@ -112,7 +112,7 @@ if (saved) show(form.repo.value = saved);
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let timer;
-  function say(text) {
+  function say(text, color = "") {
     let box = document.querySelector(".toast");
     if (!box) {
       box = document.body.appendChild(document.createElement("div"));
@@ -120,6 +120,7 @@ if (saved) show(form.repo.value = saved);
       box.setAttribute("role", "status");
     }
     box.textContent = text;
+    box.style.borderColor = color;
     clearTimeout(timer);
     timer = setTimeout(() => box.remove(), 3500);
   }
@@ -156,9 +157,66 @@ if (saved) show(form.repo.value = saved);
     say(document.body.classList.toggle("party") ? "✨ 점등식! ✨" : "전구를 껐습니다.");
   });
   const konami = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight KeyB KeyA";
+  // 한/영 상태와 상관없이 누른 자리로 알아본다. 예: "gksghk"는 두벌식 자판의 "한화".
+  const teams = [
+    ["한화 이글스", "#f37321", ["gksghk", "hanwha"], [
+      "독수리가 높이 납니다. 9회말에도 채널을 돌리지 마세요.",
+      "행복 수비가 따라옵니다. 오늘의 버그도 침착하게 잡으세요.",
+      "보살 팬의 인내심이 드디어 보상받는 기운입니다."]],
+    ["LG 트윈스", "#c30452", ["dpfwl", "lg"], [
+      "신바람이 붑니다. 막힌 일이 시원하게 뚫립니다.",
+      "쌍둥이처럼 행운이 두 개씩 옵니다.",
+      "유광점퍼를 꺼낼 때입니다. 좋은 소식이 가깝습니다."]],
+    ["두산 베어스", "#5b6ee1", ["entks", "doosan"], [
+      "미라클의 기운! 끝난 줄 알았던 일이 뒤집힙니다.",
+      "곰처럼 꾸준하면 뚝심의 한 방이 나옵니다.",
+      "화수분처럼 아이디어가 계속 솟아납니다."]],
+    ["키움 히어로즈", "#d0507a", ["zldna", "kiwoom"], [
+      "영웅은 예상 밖에서 나옵니다. 오늘은 당신 차례입니다.",
+      "작은 투자로 큰 성장을 봅니다. 새 기술을 배우기 좋은 날입니다.",
+      "젊은 패기가 통합니다. 일단 휘두르세요."]],
+    ["SSG 랜더스", "#ce0e2d", ["tmr", "ssg"], [
+      "홈런의 기운! 한 번에 쓱 해결됩니다.",
+      "착륙 성공. 미뤄 둔 배포가 무사히 끝납니다.",
+      "쓱 보고 지나친 곳에 답이 있습니다."]],
+    ["KT 위즈", "#d8343f", ["zpdlxl", "kt"], [
+      "마법 같은 역전이 기다립니다.",
+      "천천히 시동이 걸립니다. 후반에 강한 하루입니다.",
+      "마법사의 주문: 저장하고 다시 실행해 보세요."]],
+    ["삼성 라이온즈", "#1d6fd1", ["tkatjd", "samsung"], [
+      "사자의 포효! 자신 있게 의견을 말해도 좋습니다.",
+      "왕조의 기운이 감돕니다. 연승하듯 일이 풀립니다.",
+      "푸른 피가 끓습니다. 큰 거 한 방을 노려 보세요."]],
+    ["롯데 자이언츠", "#7a9cff", ["fhtep", "lotte"], [
+      "올해는 다릅니다. 이번에는 진짜입니다.",
+      "사직의 함성처럼 응원해 주는 사람이 나타납니다.",
+      "마! 걱정 말고 밀어붙이세요."]],
+    ["KIA 타이거즈", "#ea0029", ["rldk", "kia"], [
+      "호랑이 기운이 솟아납니다.",
+      "타선이 폭발하듯 할 일이 술술 지워집니다.",
+      "V를 그릴 날입니다. 마무리까지 완벽합니다."]],
+    ["NC 다이노스", "#3f8fbf", ["dpstl", "nc"], [
+      "공룡의 걸음! 느려 보여도 한 발이 큽니다.",
+      "데이터가 당신 편입니다. 로그를 믿으세요.",
+      "멸종한 줄 알았던 의욕이 부활합니다."]]];
+  let typed = "";
   const keys = [];
   addEventListener("keydown", e => {
-    if (e.target.closest?.("input, textarea")) return;
+    if (e.target.closest?.("input, textarea")) { typed = ""; return; }
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Key[A-Z]$/.test(e.code)) {
+      typed = (typed + e.code[3].toLowerCase()).slice(-12);
+      const team = teams.find(t => t[2].some(word => typed.endsWith(word)));
+      if (team) {
+        typed = "";
+        const [name, color, , lines] = team;
+        say(`⚾ ${name} 운세: ${lines[Math.floor(Math.random() * lines.length)]}`, color);
+        rain(["⚾"]);
+        return;
+      }
+    } else if (!e.code.startsWith("Shift") && e.code !== "Lang1") {
+      typed = "";
+    }
     keys.push(e.code);
     if (keys.length > 10) keys.shift();
     if (keys.join(" ") === konami) {
