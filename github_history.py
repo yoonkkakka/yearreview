@@ -5,6 +5,7 @@ import re
 import urllib.error
 import urllib.request
 
+from fun import DECO, FUN_CSS, FUN_JS
 from render import CSS
 
 MAX_PAGES = 5  # 한 번에 100개씩, 최근 500개까지
@@ -70,13 +71,13 @@ def history(link):
 PAGE = """<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>커밋 기록</title><style>""" + CSS + """
+<title>커밋 기록</title><style>""" + CSS + FUN_CSS + """
 form{display:flex;gap:8px;margin-top:24px}
 input{flex:1;min-width:0;padding:12px;border-radius:10px;border:2px solid var(--gold);font:inherit}
 button{padding:12px 20px;border-radius:10px;border:2px solid var(--gold);background:var(--red);color:#fff;font:inherit;cursor:pointer}
 a{color:var(--gold)}.box a{color:var(--red)}.box{margin:8px 0}
 </style></head><body><div class="snow" aria-hidden="true"></div><main>
-<header><div class="deco" aria-hidden="true">🎄🎅🎁</div><h1>내 프로젝트 커밋 기록</h1>
+<header>""" + DECO + """<h1>내 프로젝트 커밋 기록</h1>
 <p><a href="/report">올해 결산 보기</a></p></header>
 <form><input name="repo" required placeholder="https://github.com/사용자/저장소" aria-label="GitHub 저장소 링크"><button>보기</button></form>
 <p id="status" class="sub" role="status"></p><div id="list"></div>
@@ -118,5 +119,5 @@ form.addEventListener("submit", e => {
 });
 const saved = new URLSearchParams(location.search).get("repo");
 if (saved) show(form.repo.value = saved);
-</script></body></html>
+</script>""" + FUN_JS + """</body></html>
 """

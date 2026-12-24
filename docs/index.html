@@ -32,23 +32,100 @@ footer{margin-top:56px;text-align:center;color:var(--gold)}
 @media (max-width:520px){.stats{grid-template-columns:1fr}.row{grid-template-columns:90px 1fr 50px}}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}}
 @media print{.snow{display:none}}
+
+.deco button{all:unset;cursor:pointer;display:inline-block;transition:transform .2s}
+.deco button:hover{transform:scale(1.25) rotate(-8deg)}
+.deco button:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+.fall{position:fixed;top:-40px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.run{position:fixed;bottom:20px;right:-260px;z-index:9;font-size:48px;white-space:nowrap;pointer-events:none;animation:run 6s linear forwards}
+@keyframes run{to{transform:translateX(calc(-100vw - 520px))}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:10;width:max-content;max-width:90vw;background:var(--card);color:var(--text);border:2px solid var(--gold);border-radius:14px;padding:12px 20px;box-shadow:0 8px 24px #0009}
+body.party .box{animation:blink 1.2s infinite alternate}
+@keyframes blink{0%{box-shadow:0 0 18px #ff5a5a}50%{box-shadow:0 0 18px #ffe066}100%{box-shadow:0 0 18px #5affa0}}
+body.blizzard .snow{opacity:1;animation-duration:1.5s}
+@media (prefers-reduced-motion:reduce){body.party .box{animation:none}}
 </style></head><body>
 <div class="snow" aria-hidden="true"></div><main>
-<header><div class="deco" aria-hidden="true">🎄🎅🎁</div>
+<header><div class="deco"><button type="button" id="egg-tree" aria-label="트리">🎄</button><button type="button" id="egg-santa" aria-label="산타">🎅</button><button type="button" id="egg-gift" aria-label="선물">🎁</button></div>
 <h1>2026년에 무엇을 만들었나</h1>
 <div class="sub">year-review</div><p><a style="color:var(--gold)" href="commits.html">커밋 기록 보기</a></p></header>
 <div class="stats">
 <div class="box"><div class="num">1</div>손댄 프로젝트</div>
-<div class="box"><div class="num">13</div>파일</div>
+<div class="box"><div class="num">14</div>파일</div>
 <div class="box"><div class="num">2</div>언어</div>
-</div>
-<h2>새로 시작한 것 (1)</h2><div class="cards"><div class="box"><strong>year-review (바로 아래 파일)</strong><div><span class="tag">폴더</span><span class="tag">Python</span><span class="tag">새로 시작</span></div><p>올해 결산 생성기</p><div class="sub">파일 13개 (코드 8 · 문서 3 · 기타 2)<br>12월 24일 ~ 12월 24일</div></div></div>
+</div><h2>올해의 칭호</h2><div class="cards"><div class="box"><strong>🧙 Python 마법사</strong><div class="sub">Python 파일을 8개 만졌어요</div></div><div class="box"><strong>🔥 12월의 폭주기관차</strong><div class="sub">그달에만 파일 14개</div></div><div class="box"><strong>🌱 시작의 요정</strong><div class="sub">새로 시작한 프로젝트 1개</div></div></div>
+<h2>새로 시작한 것 (1)</h2><div class="cards"><div class="box"><strong>year-review (바로 아래 파일)</strong><div><span class="tag">폴더</span><span class="tag">Python</span><span class="tag">새로 시작</span></div><p>올해 결산 생성기</p><div class="sub">파일 14개 (코드 9 · 문서 3 · 기타 2)<br>12월 24일 ~ 12월 24일</div></div></div>
 
-<h2>파일 종류</h2><div class="row"><span>코드</span><div><div class="bar" style="width:100.0%"></div></div><span>8</span></div><div class="row"><span>문서</span><div><div class="bar" style="width:37.5%"></div></div><span>3</span></div><div class="row"><span>기타</span><div><div class="bar" style="width:25.0%"></div></div><span>2</span></div>
-<h2>언어</h2><div class="row"><span>Python</span><div><div class="bar" style="width:100.0%"></div></div><span>7</span></div><div class="row"><span>Batch</span><div><div class="bar" style="width:14.3%"></div></div><span>1</span></div>
-<h2>월별 파일 수</h2><div class="sub">각 파일의 마지막 수정일 기준</div><div class="row"><span>1월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>2월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>3월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>4월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>5월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>6월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>7월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>8월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>9월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>10월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>11월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>12월</span><div><div class="bar" style="width:100.0%"></div></div><span>13</span></div>
+<h2>파일 종류</h2><div class="row"><span>코드</span><div><div class="bar" style="width:100.0%"></div></div><span>9</span></div><div class="row"><span>문서</span><div><div class="bar" style="width:33.3%"></div></div><span>3</span></div><div class="row"><span>기타</span><div><div class="bar" style="width:22.2%"></div></div><span>2</span></div>
+<h2>언어</h2><div class="row"><span>Python</span><div><div class="bar" style="width:100.0%"></div></div><span>8</span></div><div class="row"><span>Batch</span><div><div class="bar" style="width:12.5%"></div></div><span>1</span></div>
+<h2>월별 파일 수</h2><div class="sub">각 파일의 마지막 수정일 기준</div><div class="row"><span>1월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>2월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>3월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>4월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>5월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>6월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>7월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>8월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>9월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>10월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>11월</span><div><div class="bar" style="width:0.0%"></div></div><span>0</span></div><div class="row"><span>12월</span><div><div class="bar" style="width:100.0%"></div></div><span>14</span></div>
 <h2>제외 내역</h2>
-<p class="sub">건너뛴 폴더 3개, 읽지 못한 항목 0개.
+<p class="sub">건너뛴 폴더 4개, 읽지 못한 항목 0개.
 파일 날짜로 추정한 결과라서, 복사하거나 압축을 푼 파일은 실제와 다를 수 있습니다.</p>
-<footer>🔔 메리 크리스마스, 올 한 해도 수고하셨습니다 🔔</footer>
-</main></body></html>
+<footer>🔔 메리 크리스마스, 올 한 해도 수고하셨습니다 🔔<div class="sub">이 페이지에는 비밀이 숨어 있어요. 머리 위의 셋을 눌러 보세요.</div></footer>
+</main><script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer;
+  function say(text) {
+    let box = document.querySelector(".toast");
+    if (!box) {
+      box = document.body.appendChild(document.createElement("div"));
+      box.className = "toast";
+      box.setAttribute("role", "status");
+    }
+    box.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => box.remove(), 3500);
+  }
+  function rain(icons) {
+    if (still) return;
+    for (let i = 0; i < 40; i++) {
+      const el = document.body.appendChild(document.createElement("span"));
+      el.className = "fall";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 96 + "vw";
+      el.style.fontSize = 18 + Math.random() * 22 + "px";
+      el.style.animationDuration = 2 + Math.random() * 3 + "s";
+      el.addEventListener("animationend", () => el.remove());
+    }
+  }
+  const on = (id, fn) => document.getElementById(id)?.addEventListener("click", fn);
+  let trees = 0, gift = -1;
+  const fortunes = [
+    "내년엔 버그가 첫 번째 시도에 잡힙니다.",
+    "곧 README를 쓰고 싶어지는 날이 옵니다.",
+    "행운의 커밋 메시지: '진짜 최종'",
+    "산타 왈: 착한 개발자는 금요일에 배포하지 않아요.",
+    "내년의 당신이 올해의 주석에 고마워합니다.",
+    "선물은 '빌드 한 번에 성공' 쿠폰입니다."];
+  on("egg-santa", () => { rain(["🎁", "🍬", "🍪", "⭐"]); say("호호호! 선물 받아라!"); });
+  on("egg-gift", () => {
+    let next;
+    do next = Math.floor(Math.random() * fortunes.length); while (next === gift);
+    say(fortunes[gift = next]);
+  });
+  on("egg-tree", () => {
+    if (++trees < 5) return say(`트리를 흔드는 중... ${trees}/5`);
+    trees = 0;
+    say(document.body.classList.toggle("party") ? "✨ 점등식! ✨" : "전구를 껐습니다.");
+  });
+  const konami = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight KeyB KeyA";
+  const keys = [];
+  addEventListener("keydown", e => {
+    if (e.target.closest?.("input, textarea")) return;
+    keys.push(e.code);
+    if (keys.length > 10) keys.shift();
+    if (keys.join(" ") === konami) {
+      const el = document.body.appendChild(document.createElement("div"));
+      el.className = "run";
+      el.textContent = "🦌🦌🦌🛷🎅";
+      el.addEventListener("animationend", () => el.remove());
+      say("루돌프 썰매가 지나갑니다!");
+    } else if (keys.slice(-4).join(" ") === "KeyS KeyN KeyO KeyW") {
+      say(document.body.classList.toggle("blizzard") ? "❄️ 폭설 경보! ❄️" : "눈이 잦아들었습니다.");
+    }
+  });
+})();
+</script></body></html>

@@ -41,7 +41,7 @@ def main():
             sys.exit('config.json 형식이 잘못되었습니다. 경로의 \\ 는 / 로 적어 주세요.')
 
     print("폴더를 훑는 중입니다...")
-    projects, stats = scan(folder, args.year, exclude, skip_paths=[str(HERE), str(HERE / "output")])
+    projects, stats = scan(folder, args.year, exclude, skip_paths=[str(HERE), str(HERE / "output"), str(HERE / "docs")])
     for p in projects:
         print(f"  {p['name']}: {p['files']}개")
 

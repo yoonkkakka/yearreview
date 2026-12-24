@@ -1,6 +1,8 @@
 """결산 결과를 HTML 파일 하나로 만든다."""
 from html import escape
 
+from fun import DECO, FUN_CSS, FUN_JS, titles
+
 CSS = """
 :root{--bg:#0f2a22;--bg2:#081a15;--card:#fffaf0;--text:#2a1f1a;--sub:#75665a;--red:#b3202a;--green:#1f6b45;--gold:#e8bd5a;--line:#ead9b8;--onbg:#fdf3dc}
 *{box-sizing:border-box}
@@ -82,20 +84,24 @@ def render(projects, stats, year, root):
             return ""
         return f'<h2>{title} ({len(group)})</h2><div class="cards">{"".join(map(card, group))}</div>'
 
+    awards = "".join(f'<div class="box"><strong>{escape(name)}</strong><div class="sub">{escape(why)}</div></div>'
+                     for name, why in titles(projects))
+    if awards:
+        awards = f'<h2>올해의 칭호</h2><div class="cards">{awards}</div>'
     empty = "" if projects else f"<h2>{year}년에 수정한 파일을 찾지 못했습니다.</h2>"
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{year}년에 만든 것</title><style>{CSS}</style></head><body>
+<title>{year}년에 만든 것</title><style>{CSS}{FUN_CSS}</style></head><body>
 <div class="snow" aria-hidden="true"></div><main>
-<header><div class="deco" aria-hidden="true">🎄🎅🎁</div>
+<header>{DECO}
 <h1>{year}년에 무엇을 만들었나</h1>
 <div class="sub">{escape(root)}</div></header>
 <div class="stats">
 <div class="box"><div class="num">{len(projects):,}</div>손댄 프로젝트</div>
 <div class="box"><div class="num">{files:,}</div>파일</div>
 <div class="box"><div class="num">{len(languages):,}</div>언어</div>
-</div>{empty}
+</div>{empty}{awards}
 {section("새로 시작한 것", new)}
 {section("이어서 한 것", old)}
 <h2>파일 종류</h2>{bars(ranked(total(projects, "categories")))}
@@ -104,6 +110,6 @@ def render(projects, stats, year, root):
 <h2>제외 내역</h2>
 <p class="sub">건너뛴 폴더 {stats["skipped_dirs"]:,}개, 읽지 못한 항목 {stats["errors"]:,}개.
 파일 날짜로 추정한 결과라서, 복사하거나 압축을 푼 파일은 실제와 다를 수 있습니다.</p>
-<footer>🔔 메리 크리스마스, 올 한 해도 수고하셨습니다 🔔</footer>
-</main></body></html>
+<footer>🔔 메리 크리스마스, 올 한 해도 수고하셨습니다 🔔<div class="sub">이 페이지에는 비밀이 숨어 있어요. 머리 위의 셋을 눌러 보세요.</div></footer>
+</main>{FUN_JS}</body></html>
 """

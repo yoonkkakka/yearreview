@@ -33,12 +33,25 @@ footer{margin-top:56px;text-align:center;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}}
 @media print{.snow{display:none}}
 
+.deco button{all:unset;cursor:pointer;display:inline-block;transition:transform .2s}
+.deco button:hover{transform:scale(1.25) rotate(-8deg)}
+.deco button:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+.fall{position:fixed;top:-40px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.run{position:fixed;bottom:20px;right:-260px;z-index:9;font-size:48px;white-space:nowrap;pointer-events:none;animation:run 6s linear forwards}
+@keyframes run{to{transform:translateX(calc(-100vw - 520px))}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:10;width:max-content;max-width:90vw;background:var(--card);color:var(--text);border:2px solid var(--gold);border-radius:14px;padding:12px 20px;box-shadow:0 8px 24px #0009}
+body.party .box{animation:blink 1.2s infinite alternate}
+@keyframes blink{0%{box-shadow:0 0 18px #ff5a5a}50%{box-shadow:0 0 18px #ffe066}100%{box-shadow:0 0 18px #5affa0}}
+body.blizzard .snow{opacity:1;animation-duration:1.5s}
+@media (prefers-reduced-motion:reduce){body.party .box{animation:none}}
+
 form{display:flex;gap:8px;margin-top:24px}
 input{flex:1;min-width:0;padding:12px;border-radius:10px;border:2px solid var(--gold);font:inherit}
 button{padding:12px 20px;border-radius:10px;border:2px solid var(--gold);background:var(--red);color:#fff;font:inherit;cursor:pointer}
 a{color:var(--gold)}.box a{color:var(--red)}.box{margin:8px 0}
 </style></head><body><div class="snow" aria-hidden="true"></div><main>
-<header><div class="deco" aria-hidden="true">🎄🎅🎁</div><h1>내 프로젝트 커밋 기록</h1>
+<header><div class="deco"><button type="button" id="egg-tree" aria-label="트리">🎄</button><button type="button" id="egg-santa" aria-label="산타">🎅</button><button type="button" id="egg-gift" aria-label="선물">🎁</button></div><h1>내 프로젝트 커밋 기록</h1>
 <p><a href="./">올해 결산 보기</a></p></header>
 <form><input name="repo" required placeholder="https://github.com/사용자/저장소" aria-label="GitHub 저장소 링크"><button>보기</button></form>
 <p id="status" class="sub" role="status"></p><div id="list"></div>
@@ -95,4 +108,68 @@ form.addEventListener("submit", e => {
 });
 const saved = new URLSearchParams(location.search).get("repo") || "yoonkkakka/yearreview";
 if (saved) show(form.repo.value = saved);
+</script><script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer;
+  function say(text) {
+    let box = document.querySelector(".toast");
+    if (!box) {
+      box = document.body.appendChild(document.createElement("div"));
+      box.className = "toast";
+      box.setAttribute("role", "status");
+    }
+    box.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => box.remove(), 3500);
+  }
+  function rain(icons) {
+    if (still) return;
+    for (let i = 0; i < 40; i++) {
+      const el = document.body.appendChild(document.createElement("span"));
+      el.className = "fall";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 96 + "vw";
+      el.style.fontSize = 18 + Math.random() * 22 + "px";
+      el.style.animationDuration = 2 + Math.random() * 3 + "s";
+      el.addEventListener("animationend", () => el.remove());
+    }
+  }
+  const on = (id, fn) => document.getElementById(id)?.addEventListener("click", fn);
+  let trees = 0, gift = -1;
+  const fortunes = [
+    "내년엔 버그가 첫 번째 시도에 잡힙니다.",
+    "곧 README를 쓰고 싶어지는 날이 옵니다.",
+    "행운의 커밋 메시지: '진짜 최종'",
+    "산타 왈: 착한 개발자는 금요일에 배포하지 않아요.",
+    "내년의 당신이 올해의 주석에 고마워합니다.",
+    "선물은 '빌드 한 번에 성공' 쿠폰입니다."];
+  on("egg-santa", () => { rain(["🎁", "🍬", "🍪", "⭐"]); say("호호호! 선물 받아라!"); });
+  on("egg-gift", () => {
+    let next;
+    do next = Math.floor(Math.random() * fortunes.length); while (next === gift);
+    say(fortunes[gift = next]);
+  });
+  on("egg-tree", () => {
+    if (++trees < 5) return say(`트리를 흔드는 중... ${trees}/5`);
+    trees = 0;
+    say(document.body.classList.toggle("party") ? "✨ 점등식! ✨" : "전구를 껐습니다.");
+  });
+  const konami = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight KeyB KeyA";
+  const keys = [];
+  addEventListener("keydown", e => {
+    if (e.target.closest?.("input, textarea")) return;
+    keys.push(e.code);
+    if (keys.length > 10) keys.shift();
+    if (keys.join(" ") === konami) {
+      const el = document.body.appendChild(document.createElement("div"));
+      el.className = "run";
+      el.textContent = "🦌🦌🦌🛷🎅";
+      el.addEventListener("animationend", () => el.remove());
+      say("루돌프 썰매가 지나갑니다!");
+    } else if (keys.slice(-4).join(" ") === "KeyS KeyN KeyO KeyW") {
+      say(document.body.classList.toggle("blizzard") ? "❄️ 폭설 경보! ❄️" : "눈이 잦아들었습니다.");
+    }
+  });
+})();
 </script></body></html>
