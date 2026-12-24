@@ -49,6 +49,14 @@ FastAPI 서버를 켜 두고 결과를 저장합니다. Python 3.10 이상이 �
 비공개 저장소는 서버를 켜기 전에 환경 변수 `GITHUB_TOKEN`(읽기 권한)을 설정합니다.
 이때는 저장소 이름이 GitHub로 전송됩니다.
 
+## GitHub Pages
+
+https://yoonkkakka.github.io/yearreview/
+
+    python pages.py "D:\Projects" --repo yoonkkakka/yearreview
+
+`docs` 폴더를 만든 뒤 커밋하고 푸시합니다. 공개되는 페이지이므로 프로젝트 이름과 README 첫 줄을 확인하세요.
+
 ## 알아둘 점
 
 - 파일의 마지막 수정일로 판단합니다. 올해의 작업량이 아니라 올해 손댄 것입니다.
